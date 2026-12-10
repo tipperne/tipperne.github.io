@@ -9,13 +9,14 @@ main {max-width:1160px;margin:0 auto;padding:32px 24px}
 .sesong {max-width:320px}
 button {flex:1;border:0;background:transparent;color:#606f88;font:600 16px/32px Inter,Arial,sans-serif;border-radius:8px;cursor:pointer}
 button[aria-pressed=true] {background:#fafbfd;color:#1d2636;box-shadow:0 1px 3px #10204012}
-section {background:white;border:1px solid #d9dfe8;border-radius:12px;padding:22px 24px;color:#52637d;overflow-x:auto}
+section {border:1px solid #d9dfe8;border-radius:12px}
+section,.tabellfelt {background:white;padding:22px 24px;color:#52637d;font-size:16px;overflow-x:auto}
 table {border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 td,th {text-align:left;padding:10px;border-bottom:1px solid #e8ecf1}
 th {font-size:14px;color:#384963}
 details {margin:16px 2px;color:#5e6d80;font-size:14px;max-width:680px}
 summary {cursor:pointer}
-@media(max-width:600px){header{min-height:175px;gap:14px;padding:25px 18px}header img{width:60px;height:60px}main{padding:24px 14px}.sesong,.faner{margin-bottom:20px}section{padding:16px}th,td{padding:7px 4px;font-size:13px}}
+@media(max-width:600px){header{min-height:175px;gap:14px;padding:25px 18px}header img{width:60px;height:60px}main{padding:24px 14px}.sesong,.faner{margin-bottom:20px}section,.tabellfelt{padding:16px}th,td{padding:7px 4px;font-size:13px}}
 #oppdatering:not([hidden]) {display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:16px 0;color:#52637d;font-size:14px}
 #oppdater {flex:none;background:#e4edf9;color:#164c87;padding:1px 16px;font-size:14px}
 #oppdater:disabled {opacity:.55;cursor:default}
@@ -33,13 +34,9 @@ summary {cursor:pointer}
 .navn {font-size:18px;font-weight:700}
 .poeng,.etikett {color:#51647a;font-size:13px;font-weight:400}
 .treff {color:#087144;text-align:right;font-weight:750;font-size:22px;font-variant-numeric:tabular-nums}
-.resultater table {background:#fafcfe}
-.resultater table :is(th,td):first-child {padding-left:24px}
-.resultater table :is(th,td):nth-child(n+3) {text-align:right}
-.resultater table :is(th,td):last-child {padding-right:24px;font-weight:700}
 @media(max-width:600px){
   .resultater summary {grid-template-columns:28px minmax(0,1fr) auto 9px;gap:9px;padding:12px 10px}
   .navn {font-size:16px}.treff {font-size:18px}.poeng,.etikett {font-size:12px}
-  .resultater table :is(th,td):first-child {padding-left:8px}
-  .resultater table :is(th,td):last-child {padding-right:8px}
 }
+
+@media(min-width:601px){table th:first-child {width:109px}}

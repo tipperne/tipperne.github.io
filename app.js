@@ -42,6 +42,7 @@ function visResultater(data) {
     treff.append(felt("etikett", "Treffsikkerhet"));
     sammendrag.append(felt("plass", r.plass + "."), person, treff);
     const tips = document.createElement("div");
+    tips.className = "tabellfelt";
     const rader = (r.lag || []).map((lag, i) => {
       const tippet = i + 1;
       const faktisk = data.tabell.indexOf(lag) + 1;
