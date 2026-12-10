@@ -5,8 +5,7 @@ header img {width:96px;height:96px}
 h1 {font-size:clamp(32px,5vw,64px);line-height:1.08;letter-spacing:-.025em;margin:0}
 header p {font-size:clamp(17px,2vw,25px);font-weight:650;color:#d7e5f6;margin:4px 0 0}
 main {max-width:1160px;margin:0 auto;padding:32px 24px}
-.sesong,.faner {display:flex;background:#eff1f4;border-radius:10px;padding:4px;margin-bottom:30px}
-.sesong {max-width:320px}
+.faner {display:flex;background:#eff1f4;border-radius:10px;padding:4px;margin-bottom:30px}
 button {flex:1;border:0;background:transparent;color:#606f88;font:600 16px/32px Inter,Arial,sans-serif;border-radius:8px;cursor:pointer}
 button[aria-pressed=true] {background:#fafbfd;color:#1d2636;box-shadow:0 1px 3px #10204012}
 section {border:1px solid #d9dfe8;border-radius:12px}
@@ -16,7 +15,7 @@ td,th {text-align:left;padding:10px;border-bottom:1px solid #e8ecf1}
 th {font-size:14px;color:#384963}
 details {margin:16px 2px;color:#5e6d80;font-size:14px;max-width:680px}
 summary {cursor:pointer}
-@media(max-width:600px){header{min-height:175px;gap:14px;padding:25px 18px}header img{width:60px;height:60px}main{padding:24px 14px}.sesong,.faner{margin-bottom:20px}section,.tabellfelt{padding:16px}th,td{padding:7px 4px;font-size:13px}}
+@media(max-width:600px){header{min-height:175px;gap:14px;padding:25px 18px}header img{width:60px;height:60px}main{padding:24px 14px}.faner{margin-bottom:20px}section,.tabellfelt{padding:16px}th,td{padding:7px 4px;font-size:13px}}
 #oppdatering:not([hidden]) {display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:16px 0;color:#52637d;font-size:14px}
 #oppdater {flex:none;background:#e4edf9;color:#164c87;padding:1px 16px;font-size:14px}
 #oppdater:disabled {opacity:.55;cursor:default}

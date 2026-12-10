@@ -1,6 +1,6 @@
 const innhold = document.querySelector("#innhold");
 const faner = [...document.querySelectorAll(".faner button")];
-let sesonger, valgt, visTabell = false;
+let sesonger, visTabell = false;
 
 function lagTabell(overskrifter, rader, beholder = innhold) {
   const tabell = document.createElement("table");
@@ -57,12 +57,9 @@ function visResultater(data) {
 }
 
 function vis() {
-  const data = sesonger[valgt];
-  document.querySelector("#oppdatering").hidden = valgt !== "2026";
+  const data = sesonger["2026"];
   tid.textContent = data.kontrollert ? "Sist oppdatert " + format.format(new Date(data.kontrollert)) + " (norsk tid)" : "";
   knapp.disabled = !config || opptatt || Date.now() >= frist;
-  for (const knapp of document.querySelectorAll("#sesong button"))
-    knapp.setAttribute("aria-pressed", knapp.textContent === valgt);
   faner.forEach((knapp, i) => knapp.setAttribute("aria-pressed", Boolean(i) === visTabell));
   if (visTabell && data.statistikk)
     lagTabell(["Plass", "Lag", "Spilt", "V", "U", "T", "+", "−", "+/−", "Poeng"],
@@ -129,14 +126,6 @@ async function start() {
   const svar = await fetch("sesonger.json");
   if (!svar.ok) throw new Error();
   sesonger = await svar.json();
-  const aar = Object.keys(sesonger).sort().reverse();
-  valgt = aar[0];
-  for (const sesong of aar) {
-    const knapp = document.createElement("button");
-    knapp.textContent = sesong;
-    knapp.onclick = () => { valgt = sesong; vis(); };
-    document.querySelector("#sesong").append(knapp);
-  }
   faner.forEach((knapp, i) => knapp.onclick = () => { visTabell = Boolean(i); vis(); });
   vis();
   try {
