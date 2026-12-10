@@ -19,3 +19,25 @@ summary {cursor:pointer}
 #oppdatering:not([hidden]) {display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:16px 0;color:#52637d;font-size:14px}
 #oppdater {flex:none;background:#e4edf9;color:#164c87;padding:1px 16px;font-size:14px}
 #oppdater:disabled {opacity:.55;cursor:default}
+#innhold:has(.resultater) {padding:0;box-shadow:0 4px 18px #18314e09}
+.resultater details {margin:0;max-width:none;color:#203450}
+.resultater details + details {border-top:1px solid #e0e7ed}
+.resultater summary {display:grid;grid-template-columns:38px 1fr auto 14px;align-items:center;gap:18px;padding:15px 24px;list-style:none}
+.resultater summary::-webkit-details-marker {display:none}
+.resultater summary:hover,.resultater details[open] summary {background:#f3f7fb}
+.resultater summary:focus-visible {outline:2px solid #175ba6;outline-offset:-3px}
+.resultater summary::after {content:"";width:7px;height:7px;border:solid #61748b;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.resultater details[open] summary::after {transform:rotate(225deg)}
+.plass {background:#eef3fa;border-radius:9px;text-align:center;padding:6px 0;font-weight:700}
+.navn,.poeng,.etikett {display:block}
+.navn {font-size:18px;font-weight:700}
+.poeng,.etikett {color:#51647a;font-size:13px;font-weight:400}
+.treff {color:#087144;text-align:right;font-weight:750;font-size:22px;font-variant-numeric:tabular-nums}
+.resultater ol {margin:0;padding:16px 28px 18px 82px;columns:2;column-gap:3rem;background:#fafcfe;border-top:1px solid #e4ebf2}
+.resultater li {padding:3px 0 3px 5px;break-inside:avoid}
+.resultater li::marker {font-weight:650;color:#526780}
+@media(max-width:600px){
+  .resultater summary {grid-template-columns:28px minmax(0,1fr) auto 9px;gap:9px;padding:12px 10px}
+  .navn {font-size:16px}.treff {font-size:18px}.poeng,.etikett {font-size:12px}
+  .resultater ol {columns:1;padding:12px 20px 14px 52px}
+}

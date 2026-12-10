@@ -32,7 +32,7 @@ def beregn(data):
         if tabell:
             avvik = [abs(i - plass[l]) for i, l in enumerate(lag)]
             poeng = sum(avvik)
-            resultater.append(dict(navn=navn, poeng=poeng, eksakte=avvik.count(0),
+            resultater.append(dict(navn=navn, lag=lag, poeng=poeng, eksakte=avvik.count(0),
                                    prosent=100 * (1 - poeng / 128)))
     resultater.sort(key=lambda rad: rad["poeng"])
     for i, rad in enumerate(resultater):

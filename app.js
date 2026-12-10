@@ -19,6 +19,40 @@ function lagTabell(overskrifter, rader) {
   innhold.replaceChildren(tabell);
 }
 
+function felt(klasse, tekst) {
+  const element = document.createElement("span");
+  element.className = klasse;
+  element.textContent = tekst;
+  return element;
+}
+
+function visResultater(data) {
+  const liste = document.createElement("div");
+  liste.className = "resultater";
+  const aapne = new Set([...innhold.querySelectorAll("details[open]")].map(rad => rad.dataset.navn));
+  for (const r of data.resultater) {
+    const rad = document.createElement("details");
+    rad.dataset.navn = r.navn;
+    rad.open = aapne.has(r.navn);
+    const sammendrag = document.createElement("summary");
+    const person = felt("person", "");
+    person.append(felt("navn", r.navn), felt("poeng", r.eksakte + " eksakte treff · " + r.poeng + " poeng"));
+    const treff = felt("treff", r.prosent.toLocaleString("nb-NO", {maximumFractionDigits: 1}) + " %");
+    treff.append(felt("etikett", "Treffsikkerhet"));
+    sammendrag.append(felt("plass", r.plass + "."), person, treff);
+    const tips = document.createElement("ol");
+    tips.setAttribute("aria-label", "Tabelltipset til " + r.navn);
+    for (const lag of r.lag || []) {
+      const linje = document.createElement("li");
+      linje.textContent = lag;
+      tips.append(linje);
+    }
+    rad.append(sammendrag, tips);
+    liste.append(rad);
+  }
+  innhold.replaceChildren(liste);
+}
+
 function vis() {
   const data = sesonger[valgt];
   document.querySelector("#oppdatering").hidden = valgt !== "2026";
@@ -33,8 +67,7 @@ function vis() {
   else if (visTabell && data.tabell.length)
     lagTabell(["Plass", "Lag"], data.tabell.map((lag, i) => [i + 1, lag]));
   else if (!visTabell && data.resultater.length)
-    lagTabell(["Plass", "Tipper", "Treffsikkerhet", "Eksakte treff", "Poeng"],
-      data.resultater.map(r => [r.plass, r.navn, r.prosent.toLocaleString("nb-NO", {maximumFractionDigits: 1}) + " %", r.eksakte, r.poeng]));
+    visResultater(data);
   else innhold.textContent = visTabell ? "Serietabellen er ikke lagt inn ennå."
     : data.antall ? "Tipsene er registrert. Resultatene beregnes når serietabellen er lagt inn." : "Ingen tabelltips er registrert ennå.";
 }
@@ -63,7 +96,7 @@ async function lesTabell() {
   const resultater = rad.tips.map(({navn, lag}) => {
     const avvik = lag.map((lagNavn, i) => Math.abs(plass.get(lagNavn) - i));
     const poeng = avvik.reduce((sum, verdi) => sum + verdi, 0);
-    return {navn, poeng, eksakte: avvik.filter(verdi => verdi === 0).length,
+    return {navn, lag, poeng, eksakte: avvik.filter(verdi => verdi === 0).length,
       prosent: 100 * (1 - poeng / 128)};
   }).sort((a, b) => a.poeng - b.poeng);
   resultater.forEach((r, i) => {
