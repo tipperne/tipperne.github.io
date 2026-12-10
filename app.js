@@ -2,7 +2,7 @@ const innhold = document.querySelector("#innhold");
 const faner = [...document.querySelectorAll(".faner button")];
 let sesonger, valgt, visTabell = false;
 
-function lagTabell(overskrifter, rader) {
+function lagTabell(overskrifter, rader, beholder = innhold) {
   const tabell = document.createElement("table");
   const topp = tabell.createTHead().insertRow();
   for (const tekst of overskrifter) {
@@ -16,7 +16,8 @@ function lagTabell(overskrifter, rader) {
     const rad = kropp.insertRow();
     for (const verdi of verdier) rad.insertCell().textContent = verdi;
   }
-  innhold.replaceChildren(tabell);
+  beholder.replaceChildren(tabell);
+  return tabell;
 }
 
 function felt(klasse, tekst) {
@@ -40,13 +41,14 @@ function visResultater(data) {
     const treff = felt("treff", r.prosent.toLocaleString("nb-NO", {maximumFractionDigits: 1}) + " %");
     treff.append(felt("etikett", "Treffsikkerhet"));
     sammendrag.append(felt("plass", r.plass + "."), person, treff);
-    const tips = document.createElement("ol");
-    tips.setAttribute("aria-label", "Tabelltipset til " + r.navn);
-    for (const lag of r.lag || []) {
-      const linje = document.createElement("li");
-      linje.textContent = lag;
-      tips.append(linje);
-    }
+    const tips = document.createElement("div");
+    const rader = (r.lag || []).map((lag, i) => {
+      const tippet = i + 1;
+      const faktisk = data.tabell.indexOf(lag) + 1;
+      return [lag, tippet, faktisk, Math.abs(tippet - faktisk)];
+    });
+    const tabell = lagTabell(["Lag", "Tippet plass", "Faktisk plass", "Avvikspoeng"], rader, tips);
+    tabell.setAttribute("aria-label", "Tabelltipset til " + r.navn);
     rad.append(sammendrag, tips);
     liste.append(rad);
   }

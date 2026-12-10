@@ -33,11 +33,13 @@ summary {cursor:pointer}
 .navn {font-size:18px;font-weight:700}
 .poeng,.etikett {color:#51647a;font-size:13px;font-weight:400}
 .treff {color:#087144;text-align:right;font-weight:750;font-size:22px;font-variant-numeric:tabular-nums}
-.resultater ol {margin:0;padding:16px 28px 18px 82px;columns:2;column-gap:3rem;background:#fafcfe;border-top:1px solid #e4ebf2}
-.resultater li {padding:3px 0 3px 5px;break-inside:avoid}
-.resultater li::marker {font-weight:650;color:#526780}
+.resultater table {background:#fafcfe}
+.resultater table :is(th,td):first-child {padding-left:24px}
+.resultater table :is(th,td):not(:first-child) {text-align:right}
+.resultater table :is(th,td):last-child {padding-right:24px;font-weight:700}
 @media(max-width:600px){
   .resultater summary {grid-template-columns:28px minmax(0,1fr) auto 9px;gap:9px;padding:12px 10px}
   .navn {font-size:16px}.treff {font-size:18px}.poeng,.etikett {font-size:12px}
-  .resultater ol {columns:1;padding:12px 20px 14px 52px}
+  .resultater table :is(th,td):first-child {padding-left:8px}
+  .resultater table :is(th,td):last-child {padding-right:8px}
 }
