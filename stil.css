@@ -35,7 +35,7 @@ summary {cursor:pointer}
 .treff {color:#087144;text-align:right;font-weight:750;font-size:22px;font-variant-numeric:tabular-nums}
 .resultater table {background:#fafcfe}
 .resultater table :is(th,td):first-child {padding-left:24px}
-.resultater table :is(th,td):not(:first-child) {text-align:right}
+.resultater table :is(th,td):nth-child(n+3) {text-align:right}
 .resultater table :is(th,td):last-child {padding-right:24px;font-weight:700}
 @media(max-width:600px){
   .resultater summary {grid-template-columns:28px minmax(0,1fr) auto 9px;gap:9px;padding:12px 10px}

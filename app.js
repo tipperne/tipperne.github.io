@@ -45,9 +45,9 @@ function visResultater(data) {
     const rader = (r.lag || []).map((lag, i) => {
       const tippet = i + 1;
       const faktisk = data.tabell.indexOf(lag) + 1;
-      return [lag, tippet, faktisk, Math.abs(tippet - faktisk)];
+      return [tippet, lag, faktisk, Math.abs(tippet - faktisk)];
     });
-    const tabell = lagTabell(["Lag", "Tippet plass", "Faktisk plass", "Avvikspoeng"], rader, tips);
+    const tabell = lagTabell(["Tippet plass", "Lag", "Faktisk plass", "Avvikspoeng"], rader, tips);
     tabell.setAttribute("aria-label", "Tabelltipset til " + r.navn);
     rad.append(sammendrag, tips);
     liste.append(rad);
