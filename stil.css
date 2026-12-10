@@ -3,7 +3,7 @@ body {margin:0;background:#f6f7f9;color:#192336;font:16px/1.5 Inter,Arial,sans-s
 header {position:relative;min-height:256px;display:flex;align-items:center;gap:24px;padding:38px max(3.6vw,calc((100vw - 1330px)/2));background:linear-gradient(155deg,#135dae,#114d99 65%,#233e84);color:white}
 @font-face {font-family:"Great Vibes";src:url("fonts/GreatVibes-Regular.ttf") format("truetype");font-display:swap}
 .sesonglogo {flex:none;width:96px;height:auto}
-.sesongaar {position:absolute;inset:auto 0 8px;text-align:center;font:400 clamp(30px,4vw,44px)/1 "Great Vibes",cursive}
+.sesongaar {position:absolute;top:clamp(12px,2vw,26px);right:clamp(18px,3.6vw,54px);transform:rotate(-12deg);font:400 clamp(23px,2.5vw,32px)/1 "Great Vibes",cursive}
 h1 {font-size:clamp(32px,5vw,64px);line-height:1.08;letter-spacing:-.025em;margin:0}
 header p {font-size:clamp(17px,2vw,25px);font-weight:650;color:#d7e5f6;margin:4px 0 0}
 main {max-width:1160px;margin:0 auto;padding:32px 24px}
@@ -17,7 +17,7 @@ td,th {text-align:left;padding:10px;border-bottom:1px solid #e8ecf1}
 th {font-size:14px;color:#384963}
 details {margin:16px 2px;color:#5e6d80;font-size:14px;max-width:680px}
 summary {cursor:pointer}
-@media(max-width:600px){header{min-height:175px;gap:14px;padding:22px 18px 46px}.sesonglogo{width:60px}main{padding:24px 14px}.faner{margin-bottom:20px}section,.tabellfelt{padding:16px}th,td{padding:7px 4px;font-size:13px}}
+@media(max-width:600px){header{min-height:175px;gap:14px;padding:46px 18px 22px}.sesonglogo{width:60px}main{padding:24px 14px}.faner{margin-bottom:20px}section,.tabellfelt{padding:16px}th,td{padding:7px 4px;font-size:13px}}
 #oppdatering:not([hidden]) {display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:16px 0;color:#52637d;font-size:14px}
 #oppdater {flex:none;background:#e4edf9;color:#164c87;padding:1px 16px;font-size:14px}
 #oppdater:disabled {opacity:.55;cursor:default}
