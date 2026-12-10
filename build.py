@@ -3,7 +3,7 @@ import json
 from hashlib import sha256
 from urllib.request import Request, urlopen
 from pathlib import Path
-from shutil import copyfile
+from shutil import copyfile, copytree
 
 ROOT = Path(__file__).resolve().parent
 
@@ -51,6 +51,7 @@ if __name__ == "__main__":
     ut.mkdir(exist_ok=True)
     for fil in ("supabase-public.json", "stil.css", "app.js", "eliteserien_logo-D4HiY-iV.png"):
         copyfile(ROOT / fil, ut / fil)
+    copytree(ROOT / "fonts", ut / "fonts", dirs_exist_ok=True)
     html = (ROOT / "index.html").read_text()
     for fil in ("app.js", "stil.css"):
         versjon = sha256((ut / fil).read_bytes()).hexdigest()[:12]
