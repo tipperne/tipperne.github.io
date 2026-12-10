@@ -37,17 +37,17 @@ def beregn(data):
     resultater.sort(key=lambda rad: rad["poeng"])
     for i, rad in enumerate(resultater):
         rad["plass"] = i + 1 if i == 0 or rad["poeng"] != resultater[i-1]["poeng"] else resultater[i-1]["plass"]
-    return dict(tabell=tabell, antall=len(tips), resultater=resultater)
+    return dict(tabell=tabell, statistikk=data.get("statistikk"), kontrollert=data.get("kontrollert"), antall=len(tips), resultater=resultater)
 
 
 if __name__ == "__main__":
     config = json.loads((ROOT / "supabase-public.json").read_text())
-    request = Request(config["url"] + "/rest/v1/tipperne_sesonger?select=aar,tabell,tips",
+    request = Request(config["url"] + "/rest/v1/tipperne_sesonger?select=aar,tabell,tips,statistikk,kontrollert",
                       headers={"apikey": config["anon_key"], "User-Agent": "Tipperne"})
     with urlopen(request, timeout=30) as response:
         sesonger = {str(row["aar"]): beregn(row) for row in json.load(response)}
     ut = ROOT / "dist"
     ut.mkdir(exist_ok=True)
-    for fil in ("index.html", "stil.css", "app.js", "eliteserien_logo-D4HiY-iV.png"):
+    for fil in ("supabase-public.json", "index.html", "stil.css", "app.js", "eliteserien_logo-D4HiY-iV.png"):
         copyfile(ROOT / fil, ut / fil)
     (ut / "sesonger.json").write_text(json.dumps(sesonger, ensure_ascii=False))

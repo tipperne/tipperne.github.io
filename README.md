@@ -4,4 +4,4 @@ Oppdater raden for 2026 i Supabase-tabellen `public.tipperne_sesonger`. Feltet `
 
 Kjør `python3 build.py` og deretter `python3 -m http.server 8000 --directory dist` for lokal visning. Åpne http://localhost:8000.
 
-Velg GitHub Actions under Settings → Pages → Source i repoet. Ved push til main validerer byggesteget dataene og publiserer siden til https://tipperne.github.io. Etter endringer i Supabase velger du Actions → Publiser Tipperne → Run workflow for å oppdatere siden.
+Velg GitHub Actions under Settings → Pages → Source i repoet. Ved push til main validerer byggesteget dataene og publiserer siden til https://tipperne.github.io. Siden leser gjeldende tabell og tips fra Supabase ved åpning. Oppdater-knappen henter tabellen fra Eliteserien. Siste henting er planlagt 13. desember 2026 kl. 20.00 norsk tid i Supabase Cron. Databaseoppsettet ligger i `database/tabell.sql`.

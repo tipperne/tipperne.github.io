@@ -21,10 +21,16 @@ function lagTabell(overskrifter, rader) {
 
 function vis() {
   const data = sesonger[valgt];
+  document.querySelector("#oppdatering").hidden = valgt !== "2026";
+  tid.textContent = data.kontrollert ? "Sist oppdatert " + format.format(new Date(data.kontrollert)) + " (norsk tid)" : "";
+  knapp.disabled = !config || opptatt || Date.now() >= frist;
   for (const knapp of document.querySelectorAll("#sesong button"))
     knapp.setAttribute("aria-pressed", knapp.textContent === valgt);
   faner.forEach((knapp, i) => knapp.setAttribute("aria-pressed", Boolean(i) === visTabell));
-  if (visTabell && data.tabell.length)
+  if (visTabell && data.statistikk)
+    lagTabell(["Plass", "Lag", "Spilt", "V", "U", "T", "+", "−", "+/−", "Poeng"],
+      data.tabell.map((lag, i) => [i + 1, lag, ...data.statistikk[i]]));
+  else if (visTabell && data.tabell.length)
     lagTabell(["Plass", "Lag"], data.tabell.map((lag, i) => [i + 1, lag]));
   else if (!visTabell && data.resultater.length)
     lagTabell(["Plass", "Tipper", "Treffsikkerhet", "Eksakte treff", "Poeng"],
@@ -32,6 +38,56 @@ function vis() {
   else innhold.textContent = visTabell ? "Serietabellen er ikke lagt inn ennå."
     : data.antall ? "Tipsene er registrert. Resultatene beregnes når serietabellen er lagt inn." : "Ingen tabelltips er registrert ennå.";
 }
+
+const knapp = document.querySelector("#oppdater");
+const tid = document.querySelector("#tid");
+const melding = document.querySelector("#melding");
+const frist = Date.parse("2026-12-13T20:00:00+01:00");
+const format = new Intl.DateTimeFormat("nb-NO", {
+  dateStyle: "long", timeStyle: "medium", timeZone: "Europe/Oslo"
+});
+let config, opptatt = false;
+
+async function api(sti, method = "GET") {
+  const svar = await fetch(config.url + "/rest/v1/" + sti, {
+    method, headers: {apikey: config.anon_key}, cache: "no-store"
+  });
+  if (!svar.ok) throw new Error();
+  return svar;
+}
+
+async function lesTabell() {
+  const svar = await api("tipperne_sesonger?aar=eq.2026&select=tabell,tips,kontrollert,statistikk");
+  const [rad] = await svar.json();
+  const plass = new Map(rad.tabell.map((lag, i) => [lag, i]));
+  const resultater = rad.tips.map(({navn, lag}) => {
+    const avvik = lag.map((lagNavn, i) => Math.abs(plass.get(lagNavn) - i));
+    const poeng = avvik.reduce((sum, verdi) => sum + verdi, 0);
+    return {navn, poeng, eksakte: avvik.filter(verdi => verdi === 0).length,
+      prosent: 100 * (1 - poeng / 128)};
+  }).sort((a, b) => a.poeng - b.poeng);
+  resultater.forEach((r, i) => {
+    r.plass = i && r.poeng === resultater[i - 1].poeng ? resultater[i - 1].plass : i + 1;
+  });
+  sesonger["2026"] = {...rad, antall: rad.tips.length, resultater};
+  vis();
+}
+
+knapp.onclick = async () => {
+  opptatt = true;
+  knapp.disabled = true;
+  melding.textContent = "Henter tabellen …";
+  try {
+    await api("rpc/oppdater_tabell", "POST");
+    await lesTabell();
+    melding.textContent = "Tabellen er à jour.";
+  } catch {
+    melding.textContent = "Oppdateringen mislyktes. Prøv igjen.";
+  } finally {
+    opptatt = false;
+    vis();
+  }
+};
 
 async function start() {
   const svar = await fetch("sesonger.json");
@@ -47,5 +103,14 @@ async function start() {
   }
   faner.forEach((knapp, i) => knapp.onclick = () => { visTabell = Boolean(i); vis(); });
   vis();
+  try {
+    config = await (await fetch("supabase-public.json")).json();
+    await lesTabell();
+  } catch {
+    melding.textContent = "Viser sist publiserte tabell.";
+    vis();
+  }
+  const tilFrist = frist - Date.now();
+  if (tilFrist > 0 && tilFrist < 2147483647) setTimeout(vis, tilFrist + 1);
 }
 start().catch(() => { innhold.textContent = "Kunne ikke laste sesongdata. Prøv å laste siden på nytt."; });
