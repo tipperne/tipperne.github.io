@@ -1,5 +1,6 @@
 """Bygg nettstedet og beregn resultatlisten fra sesongfilene."""
 import json
+from hashlib import sha256
 from urllib.request import Request, urlopen
 from pathlib import Path
 from shutil import copyfile
@@ -48,6 +49,11 @@ if __name__ == "__main__":
         sesonger = {str(row["aar"]): beregn(row) for row in json.load(response)}
     ut = ROOT / "dist"
     ut.mkdir(exist_ok=True)
-    for fil in ("supabase-public.json", "index.html", "stil.css", "app.js", "eliteserien_logo-D4HiY-iV.png"):
+    for fil in ("supabase-public.json", "stil.css", "app.js", "eliteserien_logo-D4HiY-iV.png"):
         copyfile(ROOT / fil, ut / fil)
+    html = (ROOT / "index.html").read_text()
+    for fil in ("app.js", "stil.css"):
+        versjon = sha256((ut / fil).read_bytes()).hexdigest()[:12]
+        html = html.replace(f'"{fil}"', f'"{fil}?v={versjon}"')
+    (ut / "index.html").write_text(html)
     (ut / "sesonger.json").write_text(json.dumps(sesonger, ensure_ascii=False))
