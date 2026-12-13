@@ -1,0 +1,169 @@
+{
+  "tabell": [
+    "Bodø/Glimt",
+    "Viking",
+    "Rosenborg",
+    "Lillestrøm",
+    "Tromsø",
+    "Molde",
+    "Brann",
+    "Fredrikstad",
+    "Sandefjord Fotball",
+    "Sarpsborg 08",
+    "KFUM",
+    "Vålerenga",
+    "Kristiansund",
+    "HamKam",
+    "Aalesund",
+    "Start"
+  ],
+  "tips": [
+    {
+      "lag": [
+        "Bodø/Glimt",
+        "Viking",
+        "Fredrikstad",
+        "Brann",
+        "Rosenborg",
+        "Molde",
+        "Sarpsborg 08",
+        "Tromsø",
+        "Vålerenga",
+        "Lillestrøm",
+        "Start",
+        "Sandefjord Fotball",
+        "KFUM",
+        "Aalesund",
+        "HamKam",
+        "Kristiansund"
+      ],
+      "navn": "Andreas"
+    },
+    {
+      "lag": [
+        "Brann",
+        "Bodø/Glimt",
+        "Viking",
+        "Lillestrøm",
+        "Tromsø",
+        "Vålerenga",
+        "Molde",
+        "Rosenborg",
+        "Sandefjord Fotball",
+        "Fredrikstad",
+        "HamKam",
+        "KFUM",
+        "Sarpsborg 08",
+        "Aalesund",
+        "Kristiansund",
+        "Start"
+      ],
+      "navn": "Daniel"
+    },
+    {
+      "lag": [
+        "Viking",
+        "Bodø/Glimt",
+        "Tromsø",
+        "Vålerenga",
+        "Sandefjord Fotball",
+        "Brann",
+        "Sarpsborg 08",
+        "Molde",
+        "Lillestrøm",
+        "HamKam",
+        "Rosenborg",
+        "Fredrikstad",
+        "KFUM",
+        "Aalesund",
+        "Kristiansund",
+        "Start"
+      ],
+      "navn": "Erlend"
+    },
+    {
+      "lag": [
+        "Bodø/Glimt",
+        "Viking",
+        "Molde",
+        "Brann",
+        "Rosenborg",
+        "Vålerenga",
+        "Sarpsborg 08",
+        "Fredrikstad",
+        "Tromsø",
+        "KFUM",
+        "Sandefjord Fotball",
+        "Lillestrøm",
+        "HamKam",
+        "Aalesund",
+        "Kristiansund",
+        "Start"
+      ],
+      "navn": "Even"
+    },
+    {
+      "lag": [
+        "Bodø/Glimt",
+        "Viking",
+        "Brann",
+        "Vålerenga",
+        "Fredrikstad",
+        "Molde",
+        "Rosenborg",
+        "Tromsø",
+        "KFUM",
+        "Lillestrøm",
+        "Sarpsborg 08",
+        "Sandefjord Fotball",
+        "HamKam",
+        "Kristiansund",
+        "Aalesund",
+        "Start"
+      ],
+      "navn": "Jens"
+    },
+    {
+      "lag": [
+        "Bodø/Glimt",
+        "Viking",
+        "Molde",
+        "Sandefjord Fotball",
+        "Tromsø",
+        "Fredrikstad",
+        "Brann",
+        "Rosenborg",
+        "Lillestrøm",
+        "Vålerenga",
+        "Sarpsborg 08",
+        "Start",
+        "KFUM",
+        "Aalesund",
+        "HamKam",
+        "Kristiansund"
+      ],
+      "navn": "Kristoffer"
+    },
+    {
+      "lag": [
+        "Bodø/Glimt",
+        "Viking",
+        "Brann",
+        "Tromsø",
+        "Vålerenga",
+        "Lillestrøm",
+        "Sarpsborg 08",
+        "Molde",
+        "Rosenborg",
+        "Fredrikstad",
+        "HamKam",
+        "Sandefjord Fotball",
+        "KFUM",
+        "Kristiansund",
+        "Aalesund",
+        "Start"
+      ],
+      "navn": "Lars"
+    }
+  ]
+}
